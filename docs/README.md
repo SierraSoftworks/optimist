@@ -1,19 +1,19 @@
 ---
-home: true
+type: home
 
 title: Optimist
 titleTemplate: false
 
-heroText: Optimist
-
-tagline: The system design tool you never knew you needed.
-
-actions:
-  - text: Get Started
-    link: /guide/
-  - text: See the Examples
-    link: /examples/
-    type: secondary
+hero:
+    name: Optimist
+    tagline: The system design tool you never knew you needed.
+    actions:
+        - theme: brand
+          text: Get Started
+          link: /guide/
+        - theme: alt
+          text: See the Examples
+          link: /examples/
 
 features:
   - title: Simulate designs before you build them
