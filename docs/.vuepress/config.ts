@@ -2,7 +2,7 @@ import { defineUserConfig } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { markdownMathPlugin } from '@vuepress/plugin-markdown-math'
 import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
-import { themeClassic } from '@vuepress/theme-classic'
+import { defaultTheme } from '@vuepress/theme-default'
 import { path } from '@vuepress/utils'
 
 export default defineUserConfig({
@@ -22,7 +22,9 @@ export default defineUserConfig({
     ['link', { rel: 'icon', href: 'https://cdn.sierrasoftworks.com/logos/icon.png' }],
   ],
 
-  bundler: viteBundler(),
+  // The theme helper imports a VuePress `@temp` module, which only resolves when
+  // it is bundled into the SSR build rather than loaded from node_modules.
+  bundler: viteBundler({ viteOptions: { ssr: { noExternal: ['@vuepress/theme-helper'] } } }),
 
   plugins: [
     markdownMathPlugin({
@@ -34,38 +36,46 @@ export default defineUserConfig({
     }),
   ],
 
-  theme: themeClassic({
-    logo: 'https://cdn.sierrasoftworks.com/logos/icon.png',
-    logoDark: 'https://cdn.sierrasoftworks.com/logos/icon_light.png',
-    repo: 'SierraSoftworks/optimist',
-    docsRepo: 'SierraSoftworks/optimist',
-    docsDir: 'docs',
-    editLink: true,
+  theme: defaultTheme({
+    logo: {
+      light: 'https://cdn.sierrasoftworks.com/logos/icon.png',
+      dark: 'https://cdn.sierrasoftworks.com/logos/icon_light.png',
+    },
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/SierraSoftworks/optimist' },
+    ],
+
+    editLink: {
+      pattern: 'https://github.com/SierraSoftworks/optimist/edit/main/docs/:path',
+      text: 'Edit this page on GitHub',
+    },
+
     lastUpdated: true,
 
-    navbar: [
+    nav: [
       { text: 'Getting Started', link: '/guide/' },
       {
         text: 'Guides',
-        children: [
-          '/guide/modelling.md',
-          '/guide/nalsd.md',
-          '/guide/component-types.md',
-          '/guide/language.md',
-          '/guide/distributions.md',
-          '/guide/uncertainty.md',
-          '/guide/analysis.md',
-          '/guide/collaboration.md',
+        items: [
+          { link: '/guide/modelling.md' },
+          { link: '/guide/nalsd.md' },
+          { link: '/guide/component-types.md' },
+          { link: '/guide/language.md' },
+          { link: '/guide/distributions.md' },
+          { link: '/guide/uncertainty.md' },
+          { link: '/guide/analysis.md' },
+          { link: '/guide/collaboration.md' },
         ],
       },
       {
         text: 'Reference',
-        children: [
-          '/reference/cli.md',
-          '/reference/http-api.md',
-          '/reference/yaml.md',
-          '/reference/catalogue.md',
-          '/reference/laws.md',
+        items: [
+          { link: '/reference/cli.md' },
+          { link: '/reference/http-api.md' },
+          { link: '/reference/yaml.md' },
+          { link: '/reference/catalogue.md' },
+          { link: '/reference/laws.md' },
         ],
       },
       { text: 'Examples', link: '/examples/' },
@@ -85,44 +95,44 @@ export default defineUserConfig({
       '/guide/': [
         {
           text: 'Using Optimist',
-          children: [
-            '/guide/README.md',
-            '/guide/modelling.md',
-            '/guide/nalsd.md',
-            '/guide/component-types.md',
-            '/guide/collaboration.md',
+          items: [
+            { link: '/guide/README.md' },
+            { link: '/guide/modelling.md' },
+            { link: '/guide/nalsd.md' },
+            { link: '/guide/component-types.md' },
+            { link: '/guide/collaboration.md' },
           ],
         },
         {
           text: 'Writing expressions',
-          children: [
-            '/guide/language.md',
-            '/guide/distributions.md',
-            '/guide/uncertainty.md',
+          items: [
+            { link: '/guide/language.md' },
+            { link: '/guide/distributions.md' },
+            { link: '/guide/uncertainty.md' },
           ],
         },
         {
           text: 'Getting answers',
-          children: ['/guide/analysis.md'],
+          items: [{ link: '/guide/analysis.md' }],
         },
       ],
       '/reference/': [
         {
           text: 'Reference',
-          children: [
-            '/reference/README.md',
-            '/reference/cli.md',
-            '/reference/http-api.md',
-            '/reference/yaml.md',
-            '/reference/catalogue.md',
-            '/reference/laws.md',
+          items: [
+            { link: '/reference/README.md' },
+            { link: '/reference/cli.md' },
+            { link: '/reference/http-api.md' },
+            { link: '/reference/yaml.md' },
+            { link: '/reference/catalogue.md' },
+            { link: '/reference/laws.md' },
           ],
         },
       ],
       '/examples/': [
         {
           text: 'Examples',
-          children: ['/examples/README.md'],
+          items: [{ link: '/examples/README.md' }],
         },
       ],
     },

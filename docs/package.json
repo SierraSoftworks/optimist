@@ -16,7 +16,7 @@
     "@vuepress/bundler-vite": "2.0.0-rc.33",
     "@vuepress/plugin-markdown-math": "2.0.0-rc.142",
     "@vuepress/plugin-register-components": "2.0.0-rc.142",
-    "@vuepress/theme-classic": "2.0.0-rc.141",
+    "@vuepress/theme-default": "2.0.0-rc.142",
     "@vuepress/utils": "2.0.0-rc.33",
     "katex": "^0.19.1",
     "sass-embedded": "^1.108.2",
