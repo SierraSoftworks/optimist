@@ -48,7 +48,13 @@ test('a design can be created and built up', async ({ page }) => {
   // it, so the inspector edits it on the relationship itself.
   await page.getByTestId('relationship-capacity').locator('.cm-content').click()
   await page.keyboard.type('16')
+  // Leaving the field saves it in the background, so wait for that save to land
+  // before reloading, or the reload can cancel it and the edit is lost.
+  const saved = page.waitForResponse(
+    (response) => response.url().endsWith('/mutations') && response.request().method() === 'POST',
+  )
   await page.getByRole('heading', { name: 'Queue depth' }).click()
+  await saved
 
   // Reloading proves the edits reached the server rather than living in the tab.
   await page.reload()
