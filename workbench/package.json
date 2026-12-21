@@ -31,9 +31,9 @@
     "codemirror": "^6.0.2",
     "cytoscape": "^3.35.1",
     "element-plus": "^2.14.9",
-    "pinia": "^4.1.0",
+    "pinia": "^4.1.1",
     "vue": "^3.5.47",
-    "vue-router": "^5.7.1"
+    "vue-router": "^5.7.5"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
@@ -46,6 +46,6 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.3"
   }
 }
