@@ -168,7 +168,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        run_on: [ubuntu-latest, windows-latest, macos-latest]
+        run_on: [ubuntu-latest, windows-latest]
 
     steps:
       - uses: actions/checkout@v7
@@ -233,17 +233,7 @@ jobs:
             target: aarch64-unknown-linux-gnu
             cross: true
 
-          # Apple macOS builds
-          - arch: amd64
-            run_on: macos-latest
-            os: darwin
-            target: x86_64-apple-darwin
-          - arch: arm64
-            run_on: macos-latest
-            os: darwin
-            target: aarch64-apple-darwin
-
-    steps:
+    steps: &build-app-steps
       - name: Get Rust Stable
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -313,6 +303,38 @@ jobs:
   # The installers, which carry the same binary with the window compiled in.
   # Only on a release: each of these is a full optimised build plus a bundler,
   # and the `desktop` job above already proves the code compiles everywhere.
+
+  build-app-macos:
+    name: ${{ matrix.os }}-${{ matrix.arch }}-release
+    runs-on: ${{ matrix.run_on }}
+    # macOS runners are scarce, so Apple builds only run when preparing a release.
+    if: github.event_name == 'release'
+
+    needs:
+      - version
+      - build-workbench
+
+    permissions:
+      contents: write
+
+    strategy:
+      matrix:
+        include:
+          # Apple macOS builds
+          - arch: amd64
+            run_on: macos-latest
+            os: darwin
+            target: x86_64-apple-darwin
+            cross: ""
+            extension: ""
+          - arch: arm64
+            run_on: macos-latest
+            os: darwin
+            target: aarch64-apple-darwin
+            cross: ""
+            extension: ""
+
+    steps: *build-app-steps
   bundle-app:
     name: ${{ matrix.os }}-${{ matrix.arch }}-installer
     runs-on: ${{ matrix.run_on }}
@@ -419,6 +441,7 @@ jobs:
     if: github.event_name == 'release'
     needs:
       - build-app
+      - build-app-macos
     steps:
       - name: Update Homebrew Tap
         uses: SierraSoftworks/actions-tap@v1
