@@ -24,7 +24,7 @@
     "@fontsource-variable/saira": "^6.0.0",
     "@lezer/highlight": "^1.2.5",
     "@lucide/vue": "^1.96.0",
-    "@tanstack/vue-query": "^5.108.10",
+    "@tanstack/vue-query": "^5.109.0",
     "@tauri-apps/api": "^2.13.0",
     "@types/cytoscape": "^3.31.0",
     "@vue/devtools-api": "^8.2.1",
