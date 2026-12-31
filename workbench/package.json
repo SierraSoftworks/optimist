@@ -21,7 +21,7 @@
     "@element-plus/icons-vue": "^2.3.2",
     "@fontsource-variable/fira-code": "^6.0.0",
     "@fontsource-variable/montserrat": "^6.0.1",
-    "@fontsource-variable/saira": "^6.0.0",
+    "@fontsource-variable/saira": "^6.0.1",
     "@lezer/highlight": "^1.2.5",
     "@lucide/vue": "^1.96.0",
     "@tanstack/vue-query": "^5.108.10",
